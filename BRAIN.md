@@ -53,3 +53,10 @@ Visibility: public
   the blocker privately and continue work that does not depend on it.
 - Do not switch accounts or providers, or change sharing, credentials, or
   settings, to make a locator work.
+
+## Project records
+
+- [VISION.md](VISION.md): purpose, intended users and outcomes.
+- [PROGRESS.md](PROGRESS.md): current evidence, decision gates and next steps.
+- [ANATOMY.md](ANATOMY.md): implemented architecture, tech stack and working commands.
+- Supporting: [DESIGN.md](DESIGN.md), [README.md](README.md), and [CHANGELOG.md](CHANGELOG.md).

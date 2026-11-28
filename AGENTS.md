@@ -1,13 +1,12 @@
 # TalkToBook contributor guide
 
-Before project work, read the [PROGRESS.md](PROGRESS.md) snapshot and
-[STRUCTURE.md](STRUCTURE.md) Read before changing section. Read the other
-records when the task needs them. Use the `horsemen` skill to update them.
+Core Horsemen records: [BRAIN.md](BRAIN.md), [VISION.md](VISION.md), [PROGRESS.md](PROGRESS.md), [ANATOMY.md](ANATOMY.md).
 
-- [VISION.md](VISION.md): product scope and direction.
-- [BRAIN.md](BRAIN.md): knowledge homes and access rules.
-- [PROGRESS.md](PROGRESS.md): current state and next steps.
-- [STRUCTURE.md](STRUCTURE.md): code and knowledge map.
+Supporting project docs: [DESIGN.md](DESIGN.md), [README.md](README.md), [CHANGELOG.md](CHANGELOG.md).
+
+Before project work, read the [PROGRESS.md](PROGRESS.md) snapshot and
+[ANATOMY.md](ANATOMY.md) Read before changing section. Read the other
+records when the task needs them. Use the `horsemen` skill to update them.
 
 Read [README.md](README.md) for setup. [DESIGN.md](DESIGN.md) owns visual
 rules. [webapp/README.md](webapp/README.md) owns local web setup.

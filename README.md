@@ -16,7 +16,7 @@ The CLI writes `book.md` and `book.epub` next to the input.
 
 - [VISION.md](VISION.md): intended users, outcomes, and scope.
 - [BRAIN.md](BRAIN.md): external knowledge key and authorized access.
-- [STRUCTURE.md](STRUCTURE.md): code and knowledge architecture.
+- [ANATOMY.md](ANATOMY.md): code and knowledge architecture.
 - [PROGRESS.md](PROGRESS.md): current state, dated evidence, and remaining work.
 
 Every edition is unofficial and preserves creator attribution. Use material
