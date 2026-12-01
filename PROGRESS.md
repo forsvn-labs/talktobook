@@ -1,6 +1,6 @@
 # Progress
 
-Updated: 2026-11-11 · Stage: partly live · Health: On track
+Updated: 2026-12-02 · Stage: partly live · Health: On track
 
 The free static browser converter is live at https://talktobook.forsvn.com.
 This source update adds its browser-only build and hardening; release verification
@@ -9,6 +9,11 @@ is recorded below. The local Python service is not publicly hosted.
 Next action: Verify live transcript fetching with an authorized source. Assignee is not recorded.
 
 ## Shipped
+
+- **Curly quotes and slow covers in the local web app** (2026-12-02): books made
+  by the local Python web app keep curly quotes, dashes and ellipses again. A
+  slow cover no longer stops the book; it is built without a cover. Pull the
+  latest source to get the fix. The live browser app does not change.
 
 - **Validated EPUBs and optional support** (2026-11-11): the live browser includes
   a voluntary GitHub Sponsors link. Conversion stays free. EPUB metadata and
@@ -19,6 +24,7 @@ Next action: Verify live transcript fetching with an authorized source. Assignee
 
 | Item | Evidence |
 | --- | --- |
+| Curly quotes and slow covers in the local web app | [PR #10](https://github.com/forsvn-labs/talktobook/pull/10) merged as `7e8247a` on 2026-12-02. Two regression tests failed on the previous `main` and pass now; public Python suite 36 of 36; a real pandoc 3.11 EPUB build keeps smart punctuation and still removes `<script>` and `javascript:` links. PDF and AZW3 untested (WeasyPrint and Calibre not installed). No deployment: the live static app uses separate code |
 | Validated EPUBs and optional support | Live at https://talktobook.forsvn.com; verified static deployment `c5d2b157-c29d-416e-a882-eb6771f96cc0`, 2026-11-11; EPUBCheck and isolated acceptance passed |
 
 [PR #8](https://github.com/forsvn-labs/talktobook/pull/8), head `97bd679`, merged
