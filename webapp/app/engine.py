@@ -28,6 +28,7 @@ import sys
 import tempfile
 from contextlib import contextmanager
 from concurrent.futures import Future, ThreadPoolExecutor
+from concurrent.futures import TimeoutError as FutureTimeout
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -40,6 +41,7 @@ import build as t2e  # noqa: E402  (clean_transcript, detect_speakers, etc.)
 BRAND_ACCENT = "#7F1D1D"
 BRAND_INK = "#0C1211"
 CONVERTER_TIMEOUT_SECONDS = 120
+COVER_TIMEOUT_SECONDS = CONVERTER_TIMEOUT_SECONDS
 _COVER_WORKERS = ThreadPoolExecutor(max_workers=2, thread_name_prefix="t2b-cover")
 # Credit is never silently dropped: when no creator can be detected, the byline
 # degrades to this rather than vanishing. The author is never user-editable —
@@ -413,6 +415,17 @@ def _job_cover(title: str, author: str | None, destination: Path, accent: str) -
         staged.unlink(missing_ok=True)
 
 
+def _finished_cover(cover: Path | Future[Path | None] | None) -> Path | None:
+    """Wait a bounded time for a background cover. A slow or failed cover
+    never fails the book: the edition is built without it."""
+    if not isinstance(cover, Future):
+        return cover
+    try:
+        return cover.result(timeout=COVER_TIMEOUT_SECONDS)
+    except (FutureTimeout, OSError):
+        return None
+
+
 # ---------------------------------------------------------------------------
 # Format builders
 # ---------------------------------------------------------------------------
@@ -441,7 +454,7 @@ def _text_document(md_path: Path, metadata: dict[str, str]):
     document = Path(name)
     try:
         _run([
-            "pandoc", str(md_path), "--from=commonmark-raw_html", "--to=json",
+            "pandoc", str(md_path), "--from=commonmark+smart-raw_html", "--to=json",
             "--sandbox", "-o", str(document),
         ])
         ast = _text_ast(json.loads(document.read_text(encoding="utf-8")))
@@ -495,7 +508,7 @@ def build_epub(md_path: Path, out_path: Path, css_path: Path, title: str,
         metadata = {"title": title, "author": author or t2e.UNKNOWN_CREATORS,
                     "lang": "en", "rights": rights, "description": rights}
         with _text_document(Path(tmp_md), metadata) as document:
-            cover = cover_path.result(timeout=CONVERTER_TIMEOUT_SECONDS) if isinstance(cover_path, Future) else cover_path
+            cover = _finished_cover(cover_path)
             cmd = [
                 "pandoc", str(document), "--from=json", "-o", str(staged),
                 "--epub-title-page=false", "--toc", "--toc-depth=1", "--split-level=2",

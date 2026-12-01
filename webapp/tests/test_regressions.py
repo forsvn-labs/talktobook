@@ -180,6 +180,41 @@ class RegressionTests(unittest.TestCase):
             opf = next(n for n in book.namelist() if n.endswith(".opf"))
             self.assertIn("unofficial reading edition", book.read(opf).decode().lower())
 
+    @unittest.skipUnless(shutil.which("pandoc"), "pandoc required")
+    def test_reading_edition_keeps_typographic_punctuation(self):
+        md = self.root / "typography.md"
+        css = self.root / "typography.css"
+        out = self.root / "typography.epub"
+        md.write_text('She said "it\'s fine" -- really...', encoding="utf-8")
+        css.write_text("body { color: black; }", encoding="utf-8")
+        engine.build_epub(md, out, css, "Fixture", "Test Author", None)
+        with zipfile.ZipFile(out) as book:
+            content = "".join(book.read(n).decode() for n in book.namelist() if n.endswith(".xhtml"))
+        self.assertIn("“it’s fine” – really…", content)
+
+    @unittest.skipUnless(shutil.which("pandoc"), "pandoc required")
+    def test_slow_cover_builds_the_edition_without_a_cover(self):
+        job = self.root / "slow-cover"
+        job.mkdir()
+        (job / "book.md").write_text("# Fixture\n\nA synthetic fixture.", encoding="utf-8")
+        release = threading.Event()
+
+        def stalled_cover(*args, **kwargs):
+            release.wait(5)
+            return False
+
+        started = time.monotonic()
+        try:
+            with mock.patch.object(engine, "COVER_TIMEOUT_SECONDS", 0.2, create=True), \
+                    mock.patch.object(engine, "render_cover", stalled_cover):
+                result = engine.write_epub(job, title="Fixture", author="Test Author", source_url=None)
+        finally:
+            release.set()
+        self.assertLess(time.monotonic() - started, 4)
+        self.assertEqual(result["outputs"]["epub"], "book.epub")
+        with zipfile.ZipFile(job / "book.epub") as book:
+            self.assertFalse(any(n.endswith(".png") for n in book.namelist()))
+
     def test_cold_sample_does_not_block_another_request(self):
         fixture = self.root / "fixture.epub"
         fixture.write_bytes(b"synthetic HTTP fixture")
