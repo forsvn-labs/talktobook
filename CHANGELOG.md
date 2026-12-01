@@ -1,5 +1,12 @@
 # TalkToBook changelog
 
+## 2026-12-02 — Curly quotes and slow covers
+
+- Books from the local Python web app keep curly quotes, dashes and ellipses
+  again.
+- A slow cover no longer stops the book; the edition is built without a cover.
+- Pull the latest source to get both fixes. The live browser app does not change.
+
 ## 2026-11-11 — Validated editions and optional support
 
 - Shipped the free browser support link to the owner's existing GitHub Sponsors.
